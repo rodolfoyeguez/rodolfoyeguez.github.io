@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Rodolfo Yegüez: implementaciones SaaS en 12 países, herramientas construidas con IA y decisiones de producto.">
+<title>Portfolio Rodolfo Yegüez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a showcase for hiring managers: confident, specific, quiet around one bold cover
+   IDEA mix of directions 2 and 3: an ink-blue cover with a tile map of the Americas (one product, twelve countries), then each case filed as a Client Input card
+   PICTURE the tile map on the cover; each case as a white filed card with a coral stamp, beside its product mock-up
+   COLOUR palette B: ink blue #13294b, sky #8fc1ff, blue #2456a6, coral #ff6f59, paper #eef2f9, white
+   TYPE Instrument Serif for titles + Manrope for text
+   LAYOUT laptop: cover title left, map right; cases as card + mock-up side by side on paper; phone: stacked, map under the title */
+:root{color-scheme:light dark;--paper:light-dark(#eef2f9,#0e1626);--ink:light-dark(#13294b,#e6ecf7);--mute:light-dark(#4d5b78,#a3b2cc);--blue:light-dark(#2456a6,#8fb4ff);--rule:light-dark(#e1e7f1,#26324a);--card:light-dark(#ffffff,#121c30);--soft:light-dark(#f4f7fc,#17233a);--navy:#13294b;--sky:#8fc1ff;--coral:#ff6f59;--tile:#1c3561}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
+p{margin:0 0 12px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.cover{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,88px))}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.who{font-size:17px;font-weight:700;color:var(--sky);margin-bottom:18px}
+.cover h1{font-size:clamp(44px,6vw,78px);line-height:.98}
+.cover .lead{font-size:clamp(17px,1.5vw,19px);color:#d4e0f5;max-width:52ch;margin-top:22px}
+.cover .lead b{color:#fff;font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cta a{font-weight:700;font-size:15px;text-decoration:none;padding:11px 18px;border-radius:6px}
+.cta a.p{background:var(--coral);color:#fff}
+.cta a.s{border:1.5px solid #ffffff55;color:#fff}
+.map{justify-self:end;width:min(100%,400px)}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tiles span{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font:700 12px Manrope,sans-serif;color:#8fa6cc;background:var(--tile)}
+.tiles span.on{background:var(--sky);color:var(--navy)}
+.tiles span.hq{background:var(--coral);color:#fff}
+.tiles span.x{visibility:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#d4e0f5;margin-top:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.intro h2{font-size:clamp(34px,4vw,50px);line-height:1}
+.intro p{color:var(--mute);max-width:46ch;margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(40px,5vw,72px)}
+.case.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.case.flip .file{order:2}
+.file{position:relative;background:var(--card);border-radius:8px;padding:clamp(22px,3vw,34px);box-shadow:0 1px 0 var(--rule),0 28px 48px -36px #13294b99}
+.stamp{position:absolute;right:20px;top:-15px;background:var(--coral);color:#fff;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:4px;transform:rotate(2.5deg)}
+.file .tag{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.file h2{font-size:clamp(30px,3.2vw,42px);line-height:1.04;margin-bottom:18px}
+.fld{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;border-top:1px solid var(--rule);padding-block:13px}
+.fld>b{color:var(--blue);font-size:14.5px}
+.fld p,.fld li{font-size:15.5px;margin-bottom:6px}
+.fld p:last-child,.fld li:last-child{margin-bottom:0}
+ul{margin:0;padding-left:18px}
+.fld li::marker{color:var(--coral)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stack span{font-size:13px;background:var(--soft);border-radius:4px;padding:3px 9px;color:var(--mute);font-weight:600}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin-top:8px;counter-reset:st}
+.route div{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.25;color:var(--mute)}
+.route i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:2.5px solid var(--blue);font-style:normal;font-size:12px;font-weight:800;color:var(--blue)}
+.route i::before{counter-increment:st;content:counter(st)}
+.route .g i{color:#fff}
+.route .g i{background:var(--coral);border-color:var(--coral)}
+.route .g{color:var(--ink);font-weight:700}
+.app{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 28px 48px -36px #13294b99;position:sticky;top:20px}
+.appbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--navy);color:#fff;font-size:13.5px}
+.appbar i{width:9px;height:9px;border-radius:50%;background:#ffffff40}
+.appbar b{margin-left:6px;font-weight:700}
+.appbar em{margin-left:auto;font-style:normal;font-size:12.5px;background:#ffffff22;padding:2px 9px;border-radius:99px}
+.ab{padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin-bottom:14px}
+.kpis div{border-left:3px solid var(--blue);padding:1px 10px}
+.kpis div.h{border-color:var(--coral)}
+.kpis span{display:block;font-size:13px;color:var(--mute)}
+.kpis b{font-size:24px;font-variant-numeric:tabular-nums}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:130px;align-items:end;border-bottom:1px solid var(--rule)}
+.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.day .x{background:var(--coral);border-radius:3px 3px 0 0}
+.day .n{background:var(--navy)}
+:root[data-theme=dark] .day .n{background:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day .n{background:var(--sky)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--mute);text-align:center;margin-top:4px}
+.key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:8px 0 12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:700;color:var(--mute);border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+td.h{color:var(--coral);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{font-size:12.5px;background:var(--soft);color:var(--blue);border-radius:4px;padding:2px 8px;font-weight:600}
+.mail{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font-size:14px}
+.mail .to{color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+.mail p{margin:0 0 6px}
+.mail ul{margin-bottom:10px}
+.ci{border-left:4px solid var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent);border-radius:6px;padding:10px 12px;margin-top:12px;font-size:13.5px}
+.ci b{display:block}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btns span{font-size:13.5px;padding:8px 14px;border-radius:6px;border:1px solid var(--rule)}
+.btns .ok{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.fig{position:relative;height:170px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12.5px Manrope,sans-serif;fill:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13.5px}
+.bar .tr{height:14px;background:var(--soft);border-radius:3px}
+.bar .fl{height:100%;background:var(--blue);border-radius:3px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.sample{font-size:13px;color:var(--mute);margin:12px 0 0}
+.goal{background:var(--soft);border-radius:8px;padding:14px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;font-weight:700;color:var(--mute)}
+.gh b{font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.gt{position:relative;height:14px;background:var(--rule);border-radius:7px;margin-top:8px}
+.gf{height:100%;background:linear-gradient(90deg,var(--blue),var(--coral));border-radius:7px}
+.gt i{position:absolute;top:-4px;width:2px;height:22px;background:var(--ink);opacity:.35;transform:translateX(-1px)}
+.gm{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.srcs span{font-size:12.5px;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpi{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--mute)}
+.kpi b{display:flex;align-items:center;gap:6px;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi svg{width:16px;height:16px;flex:none}
+.kpi .up{color:#1f8a5b;font-size:12.5px;font-weight:700}
+.sem{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px}
+.sem i{display:block}
+.semk{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.semk span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c)}
+.hs{display:inline-block;min-width:2.4em;text-align:center;border-radius:4px;padding:1px 4px;font-weight:700;font-size:12.5px}
+.close{background:var(--navy);color:#fff}
+.close .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.close h2{font-size:clamp(32px,3.6vw,46px);line-height:1}
+.close p{color:#d4e0f5;margin:10px 0 0;max-width:58ch}
+@media(max-width:960px){.cover .wrap,.case,.case.flip{grid-template-columns:minmax(0,1fr)}.case.flip .file{order:0}.app{position:static}.map{justify-self:start}}
+@media(max-width:640px){.fld{grid-template-columns:minmax(0,1fr);gap:4px}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.tiles span.on,.tiles span.hq{animation:lit .5s ease-out both;animation-delay:calc(var(--d)*90ms + 200ms)}}
+@keyframes lit{from{background:var(--tile);color:#8fa6cc}}
+</style>
+</head>
+<body>
+
+<header class="band cover"><div class="wrap">
+  <div>
+    <div class="who">Rodolfo Yegüez</div>
+    <h1>Un producto, doce países, doce legislaciones laborales</h1>
+    <p class="lead">Lidero <b>entre 25 y 40 implementaciones SaaS</b> a la vez, en América y España. Adapto cada una a la jornada, los feriados y la normativa del país, y construyo con IA las herramientas que faltan.</p>
+    <div class="cta"><a class="p" href="#casos">Ver los cuatro casos</a><a class="s" href="https://www.linkedin.com/in/rodolfojyeguezz">LinkedIn</a></div>
+  </div>
+  <div class="map">
+    <div class="tiles" id="tiles" role="img" aria-label="Mapa de mosaicos de América y España: Buenos Aires como base y los países con clientes"></div>
+    <div class="legend"><span><i style="background:var(--coral)"></i>Base en Buenos Aires</span><span><i style="background:var(--sky)"></i>Países con clientes</span></div>
+  </div>
+</div></header>
+
+<main class="band" id="casos"><div class="wrap">
+  <div class="intro">
+    <h2>Cuatro casos, contados como Client Inputs</h2>
+    <p>Cada caso sigue el formato con el que le documento necesidades a Producto: qué pasaba, qué decidí y qué aprendí. Sin clientes, sin cifras internas y con maquetas de datos ficticios.</p>
+  </div>
+
+  <article class="case">
+    <div class="file">
+      <span class="stamp">Nada sale sin revisión humana</span>
+      <div class="tag">Caso 1 · Sistema de operación con IA</div>
+      <h2>Automatizar un proceso desordenado solo acelera el desorden</h2>
+      <div class="fld"><b>Necesidad</b><div><p>Con decenas de cuentas en paralelo, cada reunión dejaba trabajo manual: minuta, mail, CRM, Notion, pendientes y limitaciones del producto para reportar. La información quedaba repartida y se perdía.</p></div></div>
+      <div class="fld"><b>Qué construí</b><div><p>Skills y agentes de Claude Code, más scripts en Python, que recorren esta ruta en cada reunión:</p>
+        <div class="route" aria-label="Transcripción, borrador, revisión humana, envío, registro y Client Inputs"><div><i></i>Transcripción</div><div><i></i>Borrador</div><div class="g"><i></i>Revisión humana</div><div><i></i>Envío</div><div><i></i>Registro</div><div><i></i>Client Inputs</div></div></div></div>
+      <div class="fld"><b>Decisiones</b><ul>
+        <li><b>Humano en el circuito.</b> Suma un paso, pero nada llega al cliente sin revisar.</li>
+        <li><b>Una sola fuente por dato.</b> Eliminé los registros duplicados y sumé un agente que audita divergencias.</li>
+        <li><b>Sacar lo que no aporta.</b> La versión para el equipo es más simple, para que se adopte.</li>
+      </ul></div>
+      <div class="fld"><b>Qué aprendí</b><div><p>Primero hay que definir dónde vive cada dato. Haría la auditoría al principio, y también supe pausar una automatización que no funcionaba.</p></div></div>
+      <div class="fld"><b>Herramientas</b><div class="stack"><span>Claude Code</span><span>Agentes de IA</span><span>Python</span><span>Notion</span></div></div>
+    </div>
+    <div class="app" aria-label="Maqueta con datos ficticios: minuta lista para aprobar">
+      <div class="appbar"><i></i><i></i><i></i><b>Minuta lista para revisar</b><em>Borrador</em></div>
+      <div class="ab">
+        <div class="mail">
+          <div class="to">Para: RR. HH. de Empresa Ejemplo S.A. · Asunto: seguimiento del lanzamiento</div>
+          <p><b>Acuerdos</b></p>
+          <ul><li>Lanzar el módulo de permisos el lunes 14.</li><li>Primera carga de recibos juntos, en la próxima reunión.</li></ul>
+          <p><b>Pendientes</b></p>
+          <ul><li>Nosotros: enviar la guía de aprobadores.</li><li>Ustedes: confirmar los feriados provinciales.</li></ul>
+        </div>
+        <div class="ci"><b>Client Input detectado</b>Filtrar las descargas de asistencia por rango de fechas. Ya lo pidieron otras 2 cuentas.</div>
+        <div class="btns"><span class="ok">Aprobar y enviar</span><span>Editar</span></div>
+        <p class="sample">Maqueta con datos ficticios.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case flip">
+    <div class="file">
+      <span class="stamp">Validado contra la versión anterior</span>
+      <div class="tag">Caso 2 · Tableros de control de horas</div>
+      <h2>El valor estuvo en relevar las reglas, no en el código</h2>
+      <div class="fld"><b>Necesidad</b><div><p>El cálculo estándar de horas extra no reflejaba las reglas de cada empresa: redondeos, topes, feriados y turnos que cruzan la medianoche. RR. HH. y nómina calculaban a mano, y asistencia es el módulo que retiene al cliente.</p></div></div>
+      <div class="fld"><b>Qué construí</b><div><p>Una app web en Next.js, hecha con Claude Code. Lee los fichajes en tiempo real, aplica las reglas de cada cliente y exporta en el formato de carga masiva. Sumar un cliente es ajustar un solo archivo de configuración.</p></div></div>
+      <div class="fld"><b>Decisiones</b><ul>
+        <li><b>Solo lectura.</b> Saqué la edición de horas, porque creaba dos versiones de la verdad.</li>
+        <li><b>Solo lo que suma al cálculo.</b> Si un dato no aporta al tablero, sigue en la plataforma para consultarlo ahí, pero la app a medida no lo replica.</li>
+        <li><b>No duplicar el producto.</b> Descarté una pestaña que la plataforma ya cubría con una vista propia, y el pedido del cliente lo documenté para Producto.</li>
+        <li><b>Profundidad antes que escala.</b> Iteré a fondo con un cliente y después lo convertí en plantilla.</li>
+      </ul></div>
+      <div class="fld"><b>Cómo lo validé</b><div><p>Mismo período en las dos versiones: mismas filas, mismos totales y mismos resúmenes. La señal fue la demanda: los clientes pidieron vistas nuevas y sumaron usuarios de nómina.</p></div></div>
+      <div class="fld"><b>Herramientas</b><div class="stack"><span>Next.js</span><span>API</span><span>Reglas de negocio</span></div></div>
+    </div>
+    <div class="app" aria-label="Maqueta con datos ficticios: tablero de horas">
+      <div class="appbar"><i></i><i></i><i></i><b>Control de horas</b><em>Semana 46</em></div>
+      <div class="ab">
+        <div class="kpis"><div><span>Horas normales</span><b>1.412</b></div><div class="h"><span>Extra al 50 %</span><b>86,5</b></div><div class="h"><span>Extra al 100 %</span><b>22</b></div></div>
+        <div class="chips"><span>Redondeo a 15 min</span><span>Tope diario 2 h</span><span>Turno nocturno</span><span>Feriado al 100 %</span></div>
+        <div class="lbl">Horas por día, todo el equipo</div>
+        <div class="week" id="week"></div>
+        <div class="days"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        <div class="key"><span><i style="background:var(--navy)"></i>Normales</span><span><i style="background:var(--coral)"></i>Extra</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Persona</th><th>Turno</th><th class="n">Normales</th><th class="n">Ext. 50 %</th><th class="n">Ext. 100 %</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Pérez</td><td>08–17</td><td class="n">40</td><td class="n">3,5</td><td class="n">0</td></tr>
+            <tr><td>Luis Méndez</td><td>22–06</td><td class="n">40</td><td class="n">2</td><td class="n h">8</td></tr>
+            <tr><td>Carla Ruiz</td><td>08–17</td><td class="n">36</td><td class="n">0</td><td class="n">0</td></tr>
+          </tbody>
+        </table></div>
+        <p class="sample">Maqueta con datos ficticios.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="file">
+      <span class="stamp">Entregado por etapas</span>
+      <div class="tag">Caso 3 · Dashboard de ausentismo</div>
+      <h2>Un tablero vale lo que vale la confianza en su dato</h2>
+      <div class="fld"><b>Necesidad</b><div><p>RR. HH. necesitaba el ausentismo por mes, por tipo de licencia y por sede, y el historial de cada persona. El producto no ofrecía ese reporte, así que se armaba a mano cada mes.</p></div></div>
+      <div class="fld"><b>Qué construí</b><div><p>Un tablero en Google Apps Script con Chart.js, alimentado por consultas SQL en Redash con refresco programado. Al traspasar la cuenta entregué manual, arquitectura, checklist y pendientes priorizados.</p></div></div>
+      <div class="fld"><b>Decisiones</b><ul>
+        <li><b>Por fuera del producto,</b> para entregar rápido con las herramientas disponibles.</li>
+        <li><b>Por etapas.</b> La primera cubrió lo pedido; alertas, comparación interanual y costo del ausentismo quedaron para la segunda.</li>
+        <li><b>El dato se define con el cliente:</b> qué cuenta como ausencia justificada y cómo se cuenta el día en curso.</li>
+      </ul></div>
+      <div class="fld"><b>Qué aprendí</b><div><p>Detecté una consulta sin refresco programado y un conteo que inflaba el ausentismo del día. Hoy vigilaría desde el primer día que el dato esté al día y me comprometería con menos alcance por etapa.</p></div></div>
+      <div class="fld"><b>Herramientas</b><div class="stack"><span>SQL</span><span>Redash</span><span>Apps Script</span></div></div>
+    </div>
+    <div class="app" aria-label="Maqueta con datos ficticios: tablero de ausentismo">
+      <div class="appbar"><i></i><i></i><i></i><b>Ausentismo</b><em>Últimos 12 meses</em></div>
+      <div class="ab">
+        <div class="kpis"><div><span>Tasa del mes</span><b>3,0 %</b></div><div><span>Promedio anual</span><b>3,6 %</b></div><div class="h"><span>Pico</span><b>Ago · 4,8 %</b></div></div>
+        <div class="lbl">Tasa mensual de ausentismo</div>
+        <div class="fig" id="trend"></div>
+        <div class="lbl" style="margin-top:14px">Por tipo de licencia, último mes</div>
+        <div class="bars" id="tipos"></div>
+        <p class="sample">Maqueta con datos ficticios.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case flip">
+    <div class="file">
+      <span class="stamp">Nada se infiere</span>
+      <div class="tag">Caso 4 · Panel de cuentas</div>
+      <h2>Toda la cartera en una pantalla, ordenada por lo que no puede esperar</h2>
+      <div class="fld"><b>Necesidad</b><div><p>Llevaba decenas de cuentas en paralelo, cada una en otra etapa. La información estaba repartida entre minutas, Notion, el CRM, el chat y mi memoria. Se me pasaban pendientes viejos y cuentas en silencio, y el cálculo de bonos era confuso: varios tipos, cada uno con su regla y su fecha de cobro.</p></div></div>
+      <div class="fld"><b>Qué construí</b><div><p>Un tablero web con base de datos propia y cinco vistas: tarjetas, tabla, mis pendientes, estadísticas y objetivos del trimestre. Claude lo actualiza después de cada minuta; los cambios de estado los hago yo con un clic. Cada cuenta tiene etapa, pendientes con antigüedad, módulos, Client Inputs, alertas y un puntaje de salud de 0 a 100.</p></div></div>
+      <div class="fld"><b>Gamificación</b><ul>
+        <li><b>Rachas y récords.</b> Semanas seguidas con reuniones y meses seguidos con pases a Success. Al batir un récord, como el envío de minuta más rápido, aparece un distintivo.</li>
+        <li><b>Progreso contra la meta.</b> Barras de bono cobrado frente al confirmado y del mes actual frente al mejor mes, más un simulador para proyectar el trimestre.</li>
+        <li><b>Semáforo de bonos.</b> Verde lo cobrado, amarillo lo que está en riesgo y rojo lo perdido. El panel guarda cuándo se cobró, nunca el monto.</li>
+      </ul></div>
+      <div class="fld"><b>Decisiones</b><ul>
+        <li><b>Nada se infiere.</b> El riesgo, el valor de una cuenta o si una pérdida cuenta solo se cargan con mi confirmación. Pierdo automatización, pero no hay números falsos.</li>
+        <li><b>Integrar después.</b> Las reuniones entran desde Fathom y Granola a través de Claude; los números oficiales del CRM, a mano. Construí rápido a cambio de datos que pueden quedar viejos.</li>
+        <li><b>Sacar lo que no ayuda.</b> Eliminé métricas redundantes y limité la alerta de silencio a cuentas sin lanzar, porque después del lanzamiento daba falsas alarmas. Con pocos datos muestra «acumulando datos» en vez de un promedio engañoso.</li>
+      </ul></div>
+      <div class="fld"><b>Resultado</b><div><p>Dentro de cada etapa, las cuentas ya no se ordenan por nombre: primero la que tiene mi pendiente más viejo y después la que lleva más días sin contacto. Trabajo por antigüedad y riesgo, no por orden de aparición.</p></div></div>
+      <div class="fld"><b>Qué haría distinto</b><div><p>Separar las reglas de bonos en una configuración aparte, registrar eventos desde el primer día y definir una sola fuente para cada dato.</p></div></div>
+      <div class="fld"><b>Stack</b><div class="stack"><span>HTML y JavaScript</span><span>Claude Code</span><span>Fathom</span><span>Granola</span><span>Notion</span><span>Python</span></div></div>
+    </div>
+    <div class="app" aria-label="Maqueta con datos ficticios: panel de cuentas">
+      <div class="appbar"><i></i><i></i><i></i><b>Panel de cuentas</b><em>Diciembre</em></div>
+      <div class="ab">
+        <div class="goal">
+          <div class="gh"><span>Bono cobrado frente al confirmado</span><b>68 %</b></div>
+          <div class="gt"><div class="gf" style="width:68%"></div><i style="left:50%"></i><i style="left:100%"></i></div>
+          <div class="sem" aria-hidden="true"><i style="width:68%;background:#2f9e6b"></i><i style="width:22%;background:#f2b84b"></i><i style="width:10%;background:var(--coral)"></i></div>
+          <div class="semk"><span style="--c:#2f9e6b">Cobrado</span><span style="--c:#f2b84b">En riesgo</span><span style="--c:var(--coral)">Perdido</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4 4.5 4 8.2A4 4 0 0 1 4 9.2C4 7 5.5 6 6 4c.8 1 1 2 2 2.6C8.4 4.6 8 2.6 8 1z" fill="var(--coral)"/></svg>9 semanas</b>Racha con reuniones</div>
+          <div class="kpi"><b>3 h 10 min <span class="up">▲ récord</span></b>Minuta más rápida del mes</div>
+        </div>
+        <div class="lbl" style="margin-top:14px">Mis pendientes, por antigüedad</div>
+        <div class="scroll"><table>
+          <thead><tr><th>Cuenta</th><th>Etapa</th><th class="n">Pendiente más viejo</th><th class="n">Salud</th></tr></thead>
+          <tbody>
+            <tr><td>Empresa Ejemplo</td><td>Lanzamiento</td><td class="n h">9 días</td><td class="n"><span class="hs" style="background:#fde3dd">48</span></td></tr>
+            <tr><td>Logística Sur</td><td>Configuración</td><td class="n">4 días</td><td class="n"><span class="hs" style="background:#fdf0d2">71</span></td></tr>
+            <tr><td>Clínica Norte</td><td>Relevamiento</td><td class="n">2 días</td><td class="n"><span class="hs" style="background:#dcefe4">90</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="srcs"><span>Reuniones · Fathom y Granola, vía Claude</span><span>Espejo · Notion</span><span>Números oficiales · carga manual</span></div>
+        <p class="sample">Maqueta con datos ficticios.</p>
+      </div>
+    </div>
+  </article>
+</div></main>
+
+<footer class="band close"><div class="wrap">
+  <div>
+    <h2>Rodolfo Yegüez</h2>
+    <p>Busco roles de Product Owner, Product Manager y Deployment Strategist. Remoto desde Buenos Aires, para cualquier huso horario.</p>
+  </div>
+  <div class="cta"><a class="p" href="https://www.linkedin.com/in/rodolfojyeguezz">Escribirme por LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+  const rows=["x,x,CA,CA,x,x,x","x,x,US,US,x,x,ES","x,MX,MX,x,x,x,x","x,x,GT,HN,x,x,x","x,x,SV,CR,PA,x,x","x,x,x,x,CO,VE,x","x,x,x,EC,PE,BR,x","x,x,x,x,BO,PY,x","x,x,x,x,CL,AR,UY"];
+  const on=["MX","GT","SV","CR","PA","CO","VE","EC","PE","UY","ES"],hq="AR",seen=new Set();let d=0;
+  document.getElementById('tiles').innerHTML=rows.flatMap(r=>r.split(',')).map(c=>{
+    if(c==='x'||seen.has(c))return '<span class="x"></span>';
+    seen.add(c);
+    const k=c===hq?'hq':on.includes(c)?'on':'';
+    return `<span class="${k}" style="--d:${k?d++:0}">${c}</span>`;
+  }).join('');
+  const week=[[8.6,1.2],[8.8,1.6],[8.5,0.9],[8.9,2.1],[8.4,1.4],[4,0.8],[0,1.5]];
+  document.getElementById('week').innerHTML=week.map(([n,x])=>`<div class="day"><div class="x" style="height:${x/11*100}%"></div><div class="n" style="height:${n/11*100}%"></div></div>`).join('');
+  const tipos=[["Enfermedad",48],["Vacaciones",27],["Estudio",11],["Otras",14]];
+  document.getElementById('tipos').innerHTML=tipos.map(([l,v])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="fl" style="width:${v*2}%"></div></div><span class="v">${v} %</span></div>`).join('');
+  const m=["Dic","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],v=[3.2,3.5,3.3,3.6,3.4,3.8,3.1,3.8,4.8,3.9,3.4,3.0];
+  const s=document.getElementById('trend');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,L=34,R=12,T=12,B=24,lo=2,hi=5;
+    const x=i=>L+i*(W-L-R)/(v.length-1),y=d=>T+(hi-d)/(hi-lo)*(H-T-B);
+    const pts=v.map((d,i)=>`${x(i).toFixed(1)},${y(d).toFixed(1)}`);
+    const grid=[2,3,4,5].map(g=>`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(g)+4}" text-anchor="end">${g} %</text>`).join('');
+    const st=W<420?2:1,labs=m.map((t,i)=>i%st?'':`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${t}</text>`).join('');
+    s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<path d="M${pts[0]} L${pts.join(' L')} L${x(11)},${y(lo)} L${x(0)},${y(lo)}Z" fill="var(--soft)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(8)}" cy="${y(v[8])}" r="6" fill="var(--coral)" stroke="var(--card)" stroke-width="2"/>${labs}</svg>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+
+</body>
+</html>
