@@ -27,7 +27,8 @@ a{color:inherit}
 .cover{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,88px))}
 .cover .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .who{font-size:17px;font-weight:700;color:var(--sky);margin-bottom:18px}
-.cover h1{font-size:clamp(44px,6vw,78px);line-height:.98}
+.cover h1{font-size:clamp(28px,3.7vw,50px);line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.cover .claim{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,2.6vw,36px);line-height:1.12;color:var(--sky);margin:18px 0 0;max-width:30ch;text-wrap:balance}
 .cover .lead{font-size:clamp(17px,1.5vw,19px);color:#d4e0f5;max-width:52ch;margin-top:22px}
 .cover .lead b{color:#fff;font-weight:700}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -43,7 +44,7 @@ a{color:inherit}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#d4e0f5;margin-top:14px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.intro h2{font-size:clamp(34px,4vw,50px);line-height:1}
+.intro h2{font-size:clamp(30px,3.4vw,42px);line-height:1}
 .intro p{color:var(--mute);max-width:46ch;margin:0}
 .case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(40px,5vw,72px)}
 .case.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
@@ -51,7 +52,7 @@ a{color:inherit}
 .file{position:relative;background:var(--card);border-radius:8px;padding:clamp(22px,3vw,34px);box-shadow:0 1px 0 var(--rule),0 28px 48px -36px #13294b99}
 .stamp{position:absolute;right:20px;top:-15px;background:var(--coral);color:#fff;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:4px;transform:rotate(2.5deg)}
 .file .tag{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
-.file h2{font-size:clamp(30px,3.2vw,42px);line-height:1.04;margin-bottom:18px}
+.file h2{font-size:clamp(26px,2.7vw,36px);line-height:1.04;margin-bottom:18px}
 .fld{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;border-top:1px solid var(--rule);padding-block:13px}
 .fld>b{color:var(--blue);font-size:14.5px}
 .fld p,.fld li{font-size:15.5px;margin-bottom:6px}
@@ -135,7 +136,7 @@ td.h{color:var(--coral);font-weight:700}
 .hs{display:inline-block;min-width:2.4em;text-align:center;border-radius:4px;padding:1px 4px;font-weight:700;font-size:12.5px}
 .close{background:var(--navy);color:#fff}
 .close .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.close h2{font-size:clamp(32px,3.6vw,46px);line-height:1}
+.close h2{font-size:clamp(28px,3vw,39px);line-height:1}
 .close p{color:#d4e0f5;margin:10px 0 0;max-width:58ch}
 @media(max-width:960px){.cover .wrap,.case,.case.flip{grid-template-columns:minmax(0,1fr)}.case.flip .file{order:0}.app{position:static}.map{justify-self:start}}
 @media(max-width:640px){.fld{grid-template-columns:minmax(0,1fr);gap:4px}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -147,8 +148,9 @@ td.h{color:var(--coral);font-weight:700}
 
 <header class="band cover"><div class="wrap">
   <div>
-    <div class="who">Rodolfo Yegüez · Product Owner / Product Manager</div>
-    <h1>Sé lo que necesita un producto porque lo implementé en doce países</h1>
+    <div class="who">Rodolfo Yegüez</div>
+    <h1>Product Owner /<br>Product Manager /<br>AI Deployment Strategist</h1>
+    <p class="claim">Sé lo que necesita un producto porque lo implementé en doce países.</p>
     <p class="lead">Vengo del lado del cliente: lidero <b>entre 25 y 40 implementaciones SaaS</b> a la vez, en América y España. Mi plus es el deployment con IA: construyo con IA las herramientas que faltan.</p>
     <div class="cta"><a class="p" href="#casos">Ver los cuatro casos</a><a class="s" href="https://www.linkedin.com/in/rodolfojyeguezz">LinkedIn</a></div>
   </div>
