@@ -52,7 +52,8 @@ a{color:inherit}
 .file{position:relative;background:var(--card);border-radius:8px;padding:clamp(22px,3vw,34px);box-shadow:0 1px 0 var(--rule),0 28px 48px -36px #13294b99}
 .stamp{position:absolute;right:20px;top:-15px;background:var(--coral);color:#fff;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:4px;transform:rotate(2.5deg)}
 .file .tag{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
-.file h2{font-size:clamp(26px,2.7vw,36px);line-height:1.04;margin-bottom:18px}
+.file h2{font-size:clamp(26px,2.7vw,36px);line-height:1.04;margin-bottom:8px}
+.file .sub{font-size:17px;color:var(--mute);margin:0 0 18px;max-width:52ch}
 .fld{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;border-top:1px solid var(--rule);padding-block:13px}
 .fld>b{color:var(--blue);font-size:14.5px}
 .fld p,.fld li{font-size:15.5px;margin-bottom:6px}
@@ -152,7 +153,7 @@ td.h{color:var(--coral);font-weight:700}
     <h1>Product Owner /<br>Product Manager /<br>AI Deployment Strategist</h1>
     <p class="claim">Sé lo que necesita un producto porque lo implementé en doce países.</p>
     <p class="lead">Vengo del lado del cliente: lidero <b>entre 25 y 40 implementaciones SaaS</b> a la vez, en América y España. Mi plus es el deployment con IA: construyo con IA las herramientas que faltan.</p>
-    <div class="cta"><a class="p" href="#casos">Ver los cuatro casos</a><a class="s" href="https://www.linkedin.com/in/rodolfojyeguezz">LinkedIn</a></div>
+    <div class="cta"><a class="p" href="https://www.linkedin.com/in/rodolfojyeguezz">Escribirme por LinkedIn</a><a class="s" href="CV_Rodolfo_Yeguez_PM.pdf" download>Descargar CV</a></div>
   </div>
   <div class="map">
     <div class="tiles" id="tiles" role="img" aria-label="Mapa de mosaicos de América y España: Buenos Aires como base y los países con clientes"></div>
@@ -169,8 +170,9 @@ td.h{color:var(--coral);font-weight:700}
   <article class="case">
     <div class="file">
       <span class="stamp">Nada sale sin revisión humana</span>
-      <div class="tag">Caso 1 · Sistema de operación con IA</div>
-      <h2>Automatizar un proceso desordenado solo acelera el desorden</h2>
+      <div class="tag">Caso 1</div>
+      <h2>Minutas y seguimiento con IA</h2>
+      <p class="sub">De cada reunión salen la minuta, el mail, el registro y los Client Inputs, con revisión humana antes de enviar.</p>
       <div class="fld"><b>Necesidad</b><div><p>Con decenas de cuentas en paralelo, cada reunión dejaba trabajo manual: minuta, mail, CRM, Notion, pendientes y limitaciones del producto para reportar. La información quedaba repartida y se perdía.</p></div></div>
       <div class="fld"><b>Qué construí</b><div><p>Skills y agentes de Claude Code, más scripts en Python, que recorren esta ruta en cada reunión:</p>
         <div class="route" aria-label="Transcripción, borrador, revisión humana, envío, registro y Client Inputs"><div><i></i>Transcripción</div><div><i></i>Borrador</div><div class="g"><i></i>Revisión humana</div><div><i></i>Envío</div><div><i></i>Registro</div><div><i></i>Client Inputs</div></div></div></div>
@@ -202,8 +204,9 @@ td.h{color:var(--coral);font-weight:700}
   <article class="case flip">
     <div class="file">
       <span class="stamp">Validado contra la versión anterior</span>
-      <div class="tag">Caso 2 · Tableros de control de horas</div>
-      <h2>El valor estuvo en relevar las reglas, no en el código</h2>
+      <div class="tag">Caso 2</div>
+      <h2>Horas extra calculadas con las reglas de cada empresa</h2>
+      <p class="sub">Una app que lee los fichajes, aplica los redondeos, topes y feriados de cada cliente y exporta lista para nómina.</p>
       <div class="fld"><b>Necesidad</b><div><p>El cálculo estándar de horas extra no reflejaba las reglas de cada empresa: redondeos, topes, feriados y turnos que cruzan la medianoche. RR. HH. y nómina calculaban a mano, y asistencia es el módulo que retiene al cliente.</p></div></div>
       <div class="fld"><b>Qué construí</b><div><p>Una app web en Next.js, hecha con Claude Code. Lee los fichajes en tiempo real, aplica las reglas de cada cliente y exporta en el formato de carga masiva. Sumar un cliente es ajustar un solo archivo de configuración.</p></div></div>
       <div class="fld"><b>Decisiones</b><ul>
@@ -240,8 +243,9 @@ td.h{color:var(--coral);font-weight:700}
   <article class="case">
     <div class="file">
       <span class="stamp">Entregado por etapas</span>
-      <div class="tag">Caso 3 · Dashboard de ausentismo</div>
-      <h2>Un tablero vale lo que vale la confianza en su dato</h2>
+      <div class="tag">Caso 3</div>
+      <h2>Tablero de ausentismo</h2>
+      <p class="sub">El reporte que RR. HH. armaba a mano cada mes, ahora automático y por etapas.</p>
       <div class="fld"><b>Necesidad</b><div><p>RR. HH. necesitaba el ausentismo por mes, por tipo de licencia y por sede, y el historial de cada persona. El producto no ofrecía ese reporte, así que se armaba a mano cada mes.</p></div></div>
       <div class="fld"><b>Qué construí</b><div><p>Un tablero en Google Apps Script con Chart.js, alimentado por consultas SQL en Redash con refresco programado. Al traspasar la cuenta entregué manual, arquitectura, checklist y pendientes priorizados.</p></div></div>
       <div class="fld"><b>Decisiones</b><ul>
@@ -268,8 +272,9 @@ td.h{color:var(--coral);font-weight:700}
   <article class="case flip">
     <div class="file">
       <span class="stamp">Nada se infiere</span>
-      <div class="tag">Caso 4 · Panel de cuentas</div>
-      <h2>Toda la cartera en una pantalla, ordenada por lo que no puede esperar</h2>
+      <div class="tag">Caso 4</div>
+      <h2>Mi tablero para seguir decenas de implementaciones</h2>
+      <p class="sub">Todas mis cuentas en una pantalla, ordenadas por lo que no puede esperar.</p>
       <div class="fld"><b>Necesidad</b><div><p>Llevaba decenas de cuentas en paralelo, cada una en otra etapa. La información estaba repartida entre minutas, Notion, el CRM, el chat y mi memoria. Se me pasaban pendientes viejos y cuentas en silencio, y el cálculo de bonos era confuso: varios tipos, cada uno con su regla y su fecha de cobro.</p></div></div>
       <div class="fld"><b>Qué construí</b><div><p>Un tablero web con base de datos propia y cinco vistas: tarjetas, tabla, mis pendientes, estadísticas y objetivos del trimestre. Claude lo actualiza después de cada minuta; los cambios de estado los hago yo con un clic. Cada cuenta tiene etapa, pendientes con antigüedad, módulos, Client Inputs, alertas y un puntaje de salud de 0 a 100.</p></div></div>
       <div class="fld"><b>Gamificación</b><ul>
